@@ -11,7 +11,7 @@ describe('Funcionalidade : registro + login', () => {
     cy.registro(nome,emailjs,telefone,senha,senha)
     cy.get('#user-name').should("contain",nome)
     cy.url().should("include","dashboard")
-    cy.get('#user-name').click()
+    cy.clearLocalStorage()
     cy.visit("login.html")
     cy.login(emailjs,senha)
     cy.get('#user-name').should("contain",nome)
